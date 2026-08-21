@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNCLASSIFIED - Database</title>
+    <style>
+        /* Variables de color para un diseño consistente */
+        :root {
+            --verde-oscuro: #0a4f27;
+            --verde-hover: #063319;
+            --fondo: #ffffff;
+            --tarjeta-bg: #f8f9fa;
+            --texto-principal: #202124;
+            --texto-secundario: #5f6368;
+            --bordes: #dadce0;
+        }
+
+        body {
+            background-color: var(--fondo);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--texto-principal);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Encabezado limpio y minimalista */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 1px solid var(--bordes);
+            background-color: rgba(255, 255, 255, 0.9);
+            position: sticky;
+            top: 0;
+        }
+
+        .header h1 {
+            color: var(--verde-oscuro);
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 0;
+        }
+
+        /* Contenedor principal */
+        .contenedor {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px; /* Espacio entre tarjetas */
+        }
+
+        /* Diseño de las tarjetas de audio */
+        .tarjeta-audio {
+            background-color: var(--tarjeta-bg);
+            border: 1px solid var(--bordes);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .tarjeta-audio:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .info-audio h3 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .info-audio p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--texto-secundario);
+        }
+
+        /* Controles de botones */
+        .controles {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            background-color: transparent;
+            border: 1px solid var(--bordes);
+            color: var(--texto-principal);
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #f1f3f4;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        /* Botón de reproducir destacado en verde */
+        button.btn-reproducir {
+            background-color: var(--verde-oscuro);
+            color: white;
+            border-color: var(--verde-oscuro);
+        }
+
+        button.btn-reproducir:hover {
+            background-color: var(--verde-hover);
+        }
+
+        /* Responsividad para móviles */
+        @media (max-width: 500px) {
+            .tarjeta-audio {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .controles {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>UNCLASSIFIED</h1>
+    </div>
+
+    <div class="contenedor">
+        
+        <!-- Registro de Audio 1 -->
+        <div class="tarjeta-audio">
+            <div class="info-audio">
+                <h3>Registro V-01</h3>
+                <p>Archivo de audio encriptado</p>
+            </div>
+            
+            <!-- Etiqueta de audio oculta con tu enlace 1 -->
+            <audio id="audio1" oncontextmenu="return false;">
+                <source src="https://mp3tourl.com/audio/1787304438313-428cf34a-5163-4761-bff3-01be1f117138.mp3" type="audio/mpeg">
+            </audio>
+
+            <div class="controles">
+                <button class="btn-reproducir" onclick="reproducir('audio1')">▶ Play</button>
+                <button onclick="pausar('audio1')">⏸ Pause</button>
+                <button onclick="reiniciar('audio1')">↺ Reset</button>
+            </div>
+        </div>
+
+        <!-- Registro de Audio 2 -->
+        <div class="tarjeta-audio">
+            <div class="info-audio">
+                <h3>Registro V-02</h3>
+                <p>Intercepción de comunicaciones</p>
+            </div>
+            
+            <!-- Etiqueta de audio oculta con tu enlace 2 -->
+            <audio id="audio2" oncontextmenu="return false;">
+                <source src="https://mp3tourl.com/audio/1787304468684-e9031aa7-0951-4c4f-9da5-1a1fd56cab47.mp3" type="audio/mpeg">
+            </audio>
+
+            <div class="controles">
+                <button class="btn-reproducir" onclick="reproducir('audio2')">▶ Play</button>
+                <button onclick="pausar('audio2')">⏸ Pause</button>
+                <button onclick="reiniciar('audio2')">↺ Reset</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Lista de todos los audios para gestionarlos juntos
+        const audios = ['audio1', 'audio2'];
+
+        function reproducir(idElemento) {
+            // Pausar todos los demás audios antes de reproducir este
+            audios.forEach(id => {
+                if (id !== idElemento) {
+                    document.getElementById(id).pause();
+                }
+            });
+            
+            // Reproducir el seleccionado
+            var audio = document.getElementById(idElemento);
+            audio.play();
+        }
+
+        function pausar(idElemento) {
+            var audio = document.getElementById(idElemento);
+            audio.pause();
+        }
+
+        function reiniciar(idElemento) {
+            var audio = document.getElementById(idElemento);
+            audio.pause();
+            audio.currentTime = 0;
+        }
+    </script>
+
+</body>
+</html>
